@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "0.0.0.0:3001:3001"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./models.db:/app/models.db
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "0.0.0.0:8090:80"
+      - "0.0.0.0:8443:443"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf
+      - ./docker/ssl:/etc/nginx/ssl
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  database:

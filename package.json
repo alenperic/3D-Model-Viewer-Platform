@@ -1,0 +1,25 @@
+{
+  "name": "3d-rendering-website",
+  "version": "1.0.0",
+  "description": "A web application for uploading and viewing 3D models",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "build": "echo 'Build complete'",
+    "test": "echo 'No tests specified'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5",
+    "path": "^0.12.7",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["3d", "rendering", "three.js", "upload", "viewer"],
+  "author": "3D Rendering Team",
+  "license": "MIT"
+}
